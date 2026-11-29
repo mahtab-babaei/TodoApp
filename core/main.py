@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Depends
+from fastapi import FastAPI, Depends, Response, Request
 from contextlib import asynccontextmanager
 from tasks.routes import router as tasks_routes
 from users.routes import router as users_routes
@@ -47,3 +47,15 @@ def public_route():
 def private_route(user: UserModel = Depends(get_authenticated_user)):
     print(user.username)
     return {"message": "this is a private route"}
+
+
+@app.post("/set-cookie")
+def set_cookie(response: Response):
+    response.set_cookie(key="test", value="somthing")
+    return {"message": "cookie hs been set successfuly"}
+
+
+@app.get("/get-cookie")
+def get_cookie(request: Request):
+    print(request.cookies.get("test"))
+    return {"message": "cookie hs been get successfuly"}
