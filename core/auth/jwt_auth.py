@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 import jwt
 from core.config import settings
 from jwt.exceptions import DecodeError, InvalidSignatureError
-from users.models import UserModel
+from users.models import UserModel, UserType
 
 security = HTTPBearer()
 
@@ -61,6 +61,16 @@ def get_authenticated_user(
         )
 
     return user_obj
+
+
+def get_authenticated_admin(
+    user: UserModel = Depends(get_authenticated_user)
+):
+    if user.usertype == UserType.ADMIN:
+        return user
+
+    raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,
+                        detail="forbidden access to endpoint")
 
 
 def generate_access_token(user_id: int, expires_in: int = 3600) -> str:

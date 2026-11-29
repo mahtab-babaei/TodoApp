@@ -6,7 +6,7 @@ from sqlalchemy import or_, and_
 from sqlalchemy.orm import Session
 from core.database import get_db
 import secrets
-from auth.jwt_auth import generate_access_token, generate_refresh_token, decode_refresh_token
+from auth.jwt_auth import generate_access_token, generate_refresh_token, decode_refresh_token, get_authenticated_admin
 
 router = APIRouter(tags=["users"], prefix="/users")
 
@@ -64,3 +64,8 @@ async def user_refresh_token(request: UserRefreshTokenSchema):
     user_id = decode_refresh_token(request.token)
     access_token = generate_access_token(user_id)
     return JSONResponse(content={"access_token": access_token})
+
+
+@router.get("/admin/dashboard")
+def admin_dashboard(user: UserModel = Depends(get_authenticated_admin)):
+    return {"message": "Welcome to the admin dashboard!", "admin": user.username}

@@ -1,9 +1,15 @@
-from sqlalchemy import Column, Integer, String, Boolean, DateTime, func, ForeignKey
+from sqlalchemy import Column, Integer, String, Boolean, DateTime, func, ForeignKey, Enum as SQLEnum
 from core.database import Base
 from sqlalchemy.orm import relationship
 from passlib.context import CryptContext
+from enum import Enum
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+
+class UserType(str, Enum):
+    ADMIN = "Admin"
+    User = "User"
 
 
 class UserModel(Base):
@@ -11,6 +17,7 @@ class UserModel(Base):
 
     id = Column(Integer, autoincrement=True, primary_key=True)
     username = Column(String(250), nullable=False, unique=True)
+    usertype = Column(SQLEnum(UserType), nullable=False)
     email = Column(String(250), nullable=False, unique=True)
     password = Column(String, nullable=False)
     is_active = Column(Boolean, default=True)
