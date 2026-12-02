@@ -4,6 +4,7 @@ from tasks.routes import router as tasks_routes
 from users.routes import router as users_routes
 from auth.jwt_auth import get_authenticated_user
 from users.models import UserModel
+import time
 
 tags_metadata = [
     {
@@ -59,3 +60,12 @@ def set_cookie(response: Response):
 def get_cookie(request: Request):
     print(request.cookies.get("test"))
     return {"message": "cookie hs been get successfuly"}
+
+
+@app.middleware("http")
+async def add_process_time_header(request: Request, call_next):
+    start_time = time.perf_counter()
+    response = await call_next(request)
+    process_time = time.perf_counter() - start_time
+    response.headers["X-Process-Time"] = str(process_time)
+    return response
