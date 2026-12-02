@@ -5,6 +5,7 @@ from users.routes import router as users_routes
 from auth.jwt_auth import get_authenticated_user
 from users.models import UserModel
 import time
+from fastapi.middleware.cors import CORSMiddleware
 
 tags_metadata = [
     {
@@ -69,3 +70,16 @@ async def add_process_time_header(request: Request, call_next):
     process_time = time.perf_counter() - start_time
     response.headers["X-Process-Time"] = str(process_time)
     return response
+
+origins = [
+    "http://localhost",
+    "http://localhost:3000",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
