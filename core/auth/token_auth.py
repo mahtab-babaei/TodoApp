@@ -16,5 +16,7 @@ def get_authenticated_user(
         token=credentials.credentials).one_or_none()
     if not token_obj:
         raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED, detail="Authorization failed")
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authorization failed"
+        )
     return token_obj.user

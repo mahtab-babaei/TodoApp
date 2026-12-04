@@ -16,10 +16,14 @@ def get_authenticated_user(
 
     if not user_obj:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,
-                            detail="incorrect useranme or password", headers={"WWW-Authenticate": "Basic"})
+                            detail="incorrect useranme or password",
+                            headers={"WWW-Authenticate": "Basic"}
+                            )
 
     if not user_obj.verify_password(credentials.password):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
-                            detail="incorrect useranme or password", headers={"WWW-Authenticate": "Basic"})
+                            detail="incorrect useranme or password",
+                            headers={"WWW-Authenticate": "Basic"}
+                            )
 
     return user_obj

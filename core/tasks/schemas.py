@@ -21,7 +21,11 @@ class TaskUpdateSchema(TaskBaseSchema):
 
 class TaskResponseSchema(TaskBaseSchema):
     id: int = Field(..., description="Unique identifier of the task")
-    created_at: datetime = Field(...,
-                                 description="Creation date and time of the task")
-    updated_at: datetime = Field(...,
-                                 description="Updating date and time of the task")
+    created_at: datetime = Field(
+        ...,
+        description="Creation date and time of the task"
+    )
+    updated_at: datetime = Field(
+        ...,
+        description="Updating date and time of the task"
+    )

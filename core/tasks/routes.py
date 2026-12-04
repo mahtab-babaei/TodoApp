@@ -1,5 +1,9 @@
 from fastapi import APIRouter, Path, Depends, HTTPException, Query
-from tasks.schemas import TaskCreateSchema, TaskUpdateSchema, TaskResponseSchema
+from tasks.schemas import (
+    TaskCreateSchema,
+    TaskUpdateSchema,
+    TaskResponseSchema
+)
 from tasks.models import TaskModel
 from sqlalchemy.orm import Session
 from core.database import get_db
@@ -15,7 +19,11 @@ async def retrieve_task_list(
         completed: bool = Query(
             None, description="filter tasks based on being completed or not"),
         limit: int = Query(
-            10, gt=0, le=50, description="limiting the number of items to retrieve"),
+            10,
+            gt=0,
+            le=50,
+            description="limiting the number of items to retrieve"
+        ),
         offset: int = Query(
             0, ge=0, description="use for paginating based on passed items"),
         db: Session = Depends(get_db),
@@ -29,7 +37,11 @@ async def retrieve_task_list(
 
 
 @router.get("/tasks/{task_id}", response_model=TaskResponseSchema)
-async def retrieve_task_detail(task_id: int = Path(..., gt=0), db: Session = Depends(get_db), user: UserModel = Depends(get_authenticated_user)):
+async def retrieve_task_detail(
+        task_id: int = Path(..., gt=0),
+        db: Session = Depends(get_db),
+        user: UserModel = Depends(get_authenticated_user)
+):
     task_obj = db.query(TaskModel).filter_by(
         user_id=user.id, id=task_id).first()
     if not task_obj:
@@ -38,7 +50,11 @@ async def retrieve_task_detail(task_id: int = Path(..., gt=0), db: Session = Dep
 
 
 @router.post("/tasks", response_model=TaskResponseSchema)
-async def create_task(request: TaskCreateSchema, db: Session = Depends(get_db), user: UserModel = Depends(get_authenticated_user)):
+async def create_task(
+    request: TaskCreateSchema,
+    db: Session = Depends(get_db),
+    user: UserModel = Depends(get_authenticated_user)
+):
     data = request.model_dump()
     data.update({"user_id": user.id})
     task_obj = TaskModel(**data)
@@ -49,7 +65,12 @@ async def create_task(request: TaskCreateSchema, db: Session = Depends(get_db), 
 
 
 @router.put("/task/{task_id}", response_model=TaskResponseSchema)
-async def update_task(request: TaskUpdateSchema, task_id: int = Path(..., gt=0), db: Session = Depends(get_db), user: UserModel = Depends(get_authenticated_user)):
+async def update_task(
+    request: TaskUpdateSchema,
+    task_id: int = Path(..., gt=0),
+    db: Session = Depends(get_db),
+    user: UserModel = Depends(get_authenticated_user)
+):
     task_obj = db.query(TaskModel).filter_by(
         user_id=user.id, id=task_id).first()
 
@@ -65,7 +86,11 @@ async def update_task(request: TaskUpdateSchema, task_id: int = Path(..., gt=0),
 
 
 @router.delete("/task/{task_id}", status_code=204)
-async def delete_task(task_id: int = Path(..., gt=0), db: Session = Depends(get_db), user: UserModel = Depends(get_authenticated_user)):
+async def delete_task(
+    task_id: int = Path(..., gt=0),
+    db: Session = Depends(get_db),
+    user: UserModel = Depends(get_authenticated_user)
+):
     task_obj = db.query(TaskModel).filter_by(
         user_id=user.id, id=task_id).first()
 

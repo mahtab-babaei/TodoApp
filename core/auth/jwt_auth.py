@@ -5,7 +5,6 @@ from sqlalchemy.orm import Session
 from datetime import datetime, timedelta
 import jwt
 from core.config import settings
-from jwt.exceptions import DecodeError, InvalidSignatureError
 from users.models import UserModel, UserType
 
 security = HTTPBearer()

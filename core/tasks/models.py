@@ -1,4 +1,13 @@
-from sqlalchemy import Column, String, Integer, Text, Boolean, DateTime, func, ForeignKey
+from sqlalchemy import (
+    Column,
+    String,
+    Integer,
+    Text,
+    Boolean,
+    DateTime,
+    func,
+    ForeignKey,
+)
 from core.database import Base
 from sqlalchemy.orm import relationship
 
