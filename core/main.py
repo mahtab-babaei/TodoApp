@@ -41,9 +41,9 @@ app.include_router(tasks_routes)
 app.include_router(users_routes)
 
 # Enable Gzip to compress responses larger than 1000 bytes
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 
-@app.add_middleware(GZipMiddleware, minimum_size=1000)
 @app.get("/")
 async def read_root():
     return {"message": "This response will be condensed if necessary."}
