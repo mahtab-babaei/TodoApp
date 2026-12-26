@@ -33,13 +33,13 @@ async def user_login(request: UserLoginSchema, db: Session = Depends(get_db)):
 
     if not user_obj:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="user with this username or email does not found"
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="invalid username or password"
         )
 
     if not user_obj.verify_password(request.password):
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, detail="invalid password")
+            status_code=status.HTTP_401_UNAUTHORIZED, detail="invalid username or password")
 
     access_token = generate_access_token(user_obj.id)
     refresh_token = generate_refresh_token(user_obj.id)
