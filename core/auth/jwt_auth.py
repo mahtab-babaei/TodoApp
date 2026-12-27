@@ -2,7 +2,7 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from core.database import get_db
 from sqlalchemy.orm import Session
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import jwt
 from core.config import settings
 from users.models import UserModel, UserType
@@ -73,7 +73,7 @@ def get_authenticated_admin(
 
 
 def generate_access_token(user_id: int, expires_in: int = 3600) -> str:
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
 
     payload = {
         "type": "access",
@@ -86,7 +86,7 @@ def generate_access_token(user_id: int, expires_in: int = 3600) -> str:
 
 
 def generate_refresh_token(user_id: int, expires_in: int = 3600 * 24) -> str:
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
 
     payload = {
         "type": "refresh",
