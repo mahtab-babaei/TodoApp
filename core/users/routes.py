@@ -16,6 +16,7 @@ from auth.jwt_auth import (
     decode_refresh_token,
     get_authenticated_admin
 )
+from users.models import UserModel, UserType
 
 router = APIRouter(tags=["users"], prefix="/users")
 
@@ -68,14 +69,17 @@ async def user_register(
         )
 
     user_obj = UserModel(
-        username=request.username.lower(), email=request.email)
+        username=request.username.lower(),
+        email=request.email,
+        usertype=UserType.User
+    )
 
     user_obj.set_password(request.password)
 
     db.add(user_obj)
     db.commit()
 
-    return JSONResponse(content={"detail": "user registered successfully"})
+    return JSONResponse(status_code=status.HTTP_201_CREATED, content={"detail": "user registered successfully"})
 
 
 @router.post("/refresh-token")

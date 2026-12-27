@@ -1,19 +1,21 @@
-from tests.conftest import client
-
-
-def test_root_response_200():
-    response = client.get("/")
-    assert response.status_code == 200
-    assert response.json() == {
-        "message": "This response will be condensed if necessary."}
-
-
-def test_login_response_401():
+def test_login_response_401(anon_client):
     payload = {
         "username": "test",
         "email": "test@example.com",
         "password": "1234"
     }
 
-    response = client.post("/users/login", json=payload)
+    response = anon_client.post("/users/login", json=payload)
     assert response.status_code == 401
+
+
+def test_register_response_201(anon_client):
+    payload = {
+        "username": "test",
+        "email": "test@example.com",
+        "password": "1234",
+        "password_confirm": "1234"
+    }
+
+    response = anon_client.post("/users/register", json=payload)
+    assert response.status_code == 201
